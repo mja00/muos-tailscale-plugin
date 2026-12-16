@@ -2,8 +2,8 @@
 # Builds dist/Tailscale.muxapp with the official static arm64 Tailscale binaries.
 set -eu
 
-TS_VERSION="${TS_VERSION:-1.106.5}"
-TS_SHA256="${TS_SHA256:-1b73d75f98f3cbc86783b6a8354e1c1935946b025703311cf3dee2ba473b0c14}"
+TS_VERSION="${TS_VERSION:-1.106.6}"
+TS_SHA256="${TS_SHA256:-76acc25127c51ea02241030e996e986144d8b9e1097140bba84bd37853ed0c28}"
 TS_TARBALL="tailscale_${TS_VERSION}_arm64.tgz"
 TS_URL="https://pkgs.tailscale.com/stable/$TS_TARBALL"
 # Release builds pass their tag; anything else is a test build the in-app updater leaves alone

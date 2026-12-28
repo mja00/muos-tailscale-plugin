@@ -2,7 +2,7 @@
 
 MustardOS 2606.0 (Andromeda) removed the bundled Tailscale Web Service (`MustardOS/internal` commit `40996994`, 20 Oct 2026). This application brings it back as a standalone app with its own copy of the official static `tailscale`/`tailscaled` arm64 binaries, so later OS updates do not break it.
 
-Tested on the Anbernic RG34XXSP running MustardOS 2606.0. It should work on any H700/A133 arm64 device running MustardOS.
+Tested on the Anbernic RG34XXSP running MustardOS 2606.0. A user has also reported it working on MustardOS 2612 (Supernova). It should work on any H700/A133 arm64 device running MustardOS.
 
 ## Install
 
@@ -14,6 +14,8 @@ Tested on the Anbernic RG34XXSP running MustardOS 2606.0. It should work on any 
 ## Update
 
 From v1.0.3, open **Applications > Tailscale**. When a newer release exists, the menu shows **Update available**; choose **Update to vX.Y.Z**. The app downloads the release from GitHub, checks its SHA-256, swaps itself in place, keeps your login, and restarts Tailscale if it was running. **Check for Updates** does the same on demand.
+
+v1.0.5 and earlier do not open on MustardOS 2612. There, follow steps 2 to 4 below, then turn **Start on Boot** on again if you used it before upgrading MustardOS.
 
 On v1.0.2 or earlier, update by hand once:
 
@@ -42,7 +44,7 @@ The app opens a menu in Mustard Terminal:
 
 - **Start Tailscale** starts the daemon.
 - **Log In** shows a QR code and login URL. Scan it with your phone and approve the device; press B to cancel.
-- **Start on Boot** installs `MUOS/init/tailscale.sh`, which waits up to 2 minutes for Wi-Fi before starting the daemon. This also turns on **Advanced > User Init Scripts**, because init scripts only run when it is on.
+- **Start on Boot** installs `MUOS/hook/startup/tailscale.sh` (`MUOS/init/tailscale.sh` on 2606), which waits up to 2 minutes for Wi-Fi before starting the daemon. This also turns on **Advanced > User Init Scripts** (**User Hook Scripts** on 2612), because these scripts only run when it is on.
 - **Disconnect**, **Log Out** and **Stop Tailscale** do what they say.
 
 Once the daemon has started, `tailscale` is linked into `/usr/bin`, so the normal CLI works over SSH:

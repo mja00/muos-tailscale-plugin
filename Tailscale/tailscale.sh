@@ -13,7 +13,12 @@ TS_SOCKET="$TS_RUNDIR/tailscaled.sock"
 TS_LOG="/tmp/tailscaled.log"
 TS_CLI_LINK="/usr/bin/tailscale"
 
-INIT_SCRIPT="/run/muos/storage/init/tailscale.sh"
+# MustardOS 2612 replaced MUOS/init with event folders under MUOS/hook, and no longer mounts or reads init
+if [ -f /opt/muos/script/system/hook.sh ]; then
+	INIT_SCRIPT="/run/muos/storage/hook/startup/tailscale.sh"
+else
+	INIT_SCRIPT="/run/muos/storage/init/tailscale.sh"
+fi
 
 TS_PIDS() {
 	pidof tailscaled 2>/dev/null
@@ -123,7 +128,7 @@ AUTOSTART_ON() {
 	. /opt/muos/script/var/config.sh
 	if [ "$(GET_VAR "config" "settings/advanced/user_init")" != "1" ]; then
 		SET_VAR "config" "settings/advanced/user_init" "1"
-		printf 'Enabled Advanced > User Init Scripts\n'
+		printf 'Enabled user scripts in the Advanced settings\n'
 	fi
 }
 

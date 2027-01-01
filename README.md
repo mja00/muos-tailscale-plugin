@@ -2,7 +2,7 @@
 
 MustardOS 2606.0 (Andromeda) removed the bundled Tailscale Web Service (`MustardOS/internal` commit `40996994`, 20 Oct 2026). This application brings it back as a standalone app with its own copy of the official static `tailscale`/`tailscaled` arm64 binaries, so later OS updates do not break it.
 
-Tested on the Anbernic RG34XXSP running MustardOS 2606.0. A user has also reported it working on MustardOS 2612 (Supernova). It should work on any H700/A133 arm64 device running MustardOS.
+Tested on the Anbernic RG34XXSP running MustardOS 2606.0 and the Anbernic RG35XX H running MustardOS 2612 (Supernova). It should work on any H700/A133 arm64 device running MustardOS.
 
 ## Install
 
@@ -15,7 +15,7 @@ Tested on the Anbernic RG34XXSP running MustardOS 2606.0. A user has also report
 
 From v1.0.3, open **Applications > Tailscale**. When a newer release exists, the menu shows **Update available**; choose **Update to vX.Y.Z**. The app downloads the release from GitHub, checks its SHA-256, swaps itself in place, keeps your login, and restarts Tailscale if it was running. **Check for Updates** does the same on demand.
 
-v1.0.5 and earlier do not open on MustardOS 2612. There, follow steps 2 to 4 below, then turn **Start on Boot** on again if you used it before upgrading MustardOS.
+v1.0.5 and earlier do not open on MustardOS 2612. There, follow steps 2 to 4 below. MustardOS moves your startup scripts when you update it or restore a backup, so **Start on Boot** should stay on; if the menu shows it as off, turn it on again.
 
 On v1.0.2 or earlier, update by hand once:
 
